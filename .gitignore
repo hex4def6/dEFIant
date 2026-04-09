@@ -1,0 +1,15 @@
+*.o
+*.obj
+*.bin
+*.img
+*.log
+*.EFI
+OVMF_VARS.fd
+node_modules/
+virtual_usb/
+tools/
+__pycache__/
+*.wasm
+*.js
+!build.ps1
+qemu_*.log
