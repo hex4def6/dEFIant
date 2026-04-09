@@ -54,8 +54,8 @@ Flash to a USB drive, boot any machine from it, and get a full graphical environ
 ## How to use
 
 ### Flash to USB
-1. Download `defiant.img` 
-2. Flash with [Balena Etcher](https://etcher.balena.io/) or `dd if=defiant.img of=/dev/sdX bs=1M`
+1. Download a pre-built `defiant.img`, or build it yourself with `./build.sh --img`
+2. Flash with [Balena Etcher](https://etcher.balena.io/) or `sudo dd if=defiant.img of=/dev/sdX bs=1M status=progress`
 3. Boot any UEFI machine from the USB drive
 
 ### Or copy manually
@@ -71,13 +71,37 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 ## Building from source
 
-### Requirements
-- Windows with MSYS2 (`C:\msys64`)
-- MinGW GCC: `pacman -S mingw-w64-x86_64-gcc`
-- QEMU (optional, for testing)
-- NASM (optional, legacy assembly version)
+### Linux / WSL
 
-### Build
+**Requirements:**
+```bash
+sudo apt-get install gcc-mingw-w64-x86-64 parted mtools
+```
+
+**Build EFI binary only:**
+```bash
+./build.sh
+```
+
+**Build EFI binary + flashable disk image:**
+```bash
+./build.sh --img
+# produces defiant.img — flash with Balena Etcher or:
+# sudo dd if=defiant.img of=/dev/sdX bs=1M status=progress
+```
+
+### Windows (MSYS2)
+
+**Requirements:**
+- MSYS2 (`C:\msys64`): `pacman -S mingw-w64-x86_64-gcc`
+- QEMU (optional, for testing)
+
+**Build + launch in QEMU:**
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+**Build only:**
 ```powershell
 $env:PATH = "C:\msys64\mingw64\bin;" + $env:PATH
 gcc -ffreestanding -nostdlib -mno-red-zone -mno-stack-arg-probe -fno-stack-protector -std=c11 -Wall -O2 -c main.c -o main.o
@@ -96,7 +120,8 @@ gcc -nostdlib "-Wl,--subsystem,10" "-Wl,--entry,efi_main" "-Wl,--image-base,0x40
 | `bootproto.h` | Boot protocol header |
 | `telnet.c` | Telnet server (for firmware with TCP4) |
 | `telnet.h` | Telnet header |
-| `build.ps1` | Build + QEMU launch script |
+| `build.ps1` | Build + QEMU launch script (Windows) |
+| `build.sh` | Build script for Linux/WSL (produces `BOOTX64.EFI` and optionally `defiant.img`) |
 
 ## Terminal commands
 
