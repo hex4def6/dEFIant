@@ -1,17 +1,18 @@
 # dEFIant
 
-A 94KB graphical UEFI diagnostic toolkit with a Windows 3.1-style GUI. Boots from USB on any UEFI machine. No operating system required.
+A 92KB graphical UEFI diagnostic toolkit. Boots from USB on any UEFI machine. No operating system required.
 
-## What is this?
+![dEFIant screenshot](screenshot1.png)
 
-dEFIant is a standalone UEFI application that provides hardware diagnostics, boot management, a file editor, and a direct Linux kernel loader — all from a graphical interface that fits in under 100KB.
+Flash to a USB drive, boot any machine from it, and get a full graphical environment with hardware diagnostics, a file editor, boot manager, and a direct Linux kernel loader — all without needing a working OS.
 
-It's useful when:
-- Your machine won't boot and you need to diagnose why
-- GRUB is broken and you need to boot Linux directly
-- You need to edit config files on disk without a working OS
-- You want to inspect UEFI variables, boot entries, or Secure Boot keys
-- You're doing an automated Linux install and need to hide disks or pass config via RAM disk
+**Use cases:**
+- Machine won't boot — diagnose CPU, memory, disks, UEFI variables, Secure Boot keys
+- Broken GRUB — boot Linux directly, bypassing the bootloader entirely
+- Edit `grub.cfg` or `fstab` from a graphical text editor before the OS loads
+- Reorder UEFI boot entries without entering BIOS setup
+- Hide disks before running an installer to prevent it targeting the wrong drive
+- Run memtest86+ or other EFI diagnostics
 
 ## Features
 
